@@ -10,8 +10,6 @@ import { fraunces, karla } from "@/lib/fonts";
 
 gsap.registerPlugin(ScrollTrigger, Draggable);
 
-const HIDE = "#6B4A32";
-const CLAY = "#B5652D";
 const TURMERIC = "#E8A33D";
 const MILK = "#FFFBF2";
 const INK = "#2E241C";
@@ -100,7 +98,7 @@ export default function Navbar() {
           ref={pillRef}
           className="flex items-center justify-between rounded-full px-5 py-3 backdrop-blur-md sm:px-7 sm:py-3.5"
         >
-          <a href="#" className="font-display text-xl font-bold" style={{ color: CLAY }}>
+          <a href="#" className="font-display text-xl font-bold" style={{ color: MILK }}>
             Virundhavan
           </a>
 

@@ -4,7 +4,6 @@ import { fraunces, karla, spaceMono } from "@/lib/fonts";
 
 const HIDE = "#6B4A32";
 const CLAY = "#B5652D";
-const TURMERIC = "#E8A33D";
 const INK = "#2E241C";
 const CREAM = "#F7EFDD";
 
@@ -14,7 +13,8 @@ const FOLDER = "public";
 export default async function Gallery() {
   const supabase = await createClient();
 
-  const { data: files } = await supabase.storage.from(BUCKET).list(FOLDER, {
+  const { data: files, error } = await supabase.storage.from(BUCKET).list(FOLDER, {
+    limit: 1000,
     sortBy: { column: "created_at", order: "desc" },
   });
 
@@ -28,6 +28,7 @@ export default async function Gallery() {
 
   return (
     <section
+      id="gallery"
       className={`${fraunces.variable} ${karla.variable} ${spaceMono.variable} py-24 sm:py-28`}
       style={{ backgroundColor: CREAM }}
     >
@@ -36,7 +37,7 @@ export default async function Gallery() {
           className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-[0.2em]"
           style={{ borderColor: `${HIDE}33`, color: HIDE }}
         >
-          <span aria-hidden style={{ color: TURMERIC }}>●</span> From the Shelter
+          From the Shelter
         </div>
         <h2
           className="mt-6 font-display text-[clamp(1.75rem,3vw+1rem,3rem)] font-semibold leading-[1.05]"
@@ -49,13 +50,7 @@ export default async function Gallery() {
         </p>
       </div>
 
-      {images.length > 0 ? (
-        <GalleryGrid images={images} />
-      ) : (
-        <p className="mt-12 text-center font-body text-sm" style={{ color: `${INK}99` }}>
-          Photos coming soon.
-        </p>
-      )}
+      <GalleryGrid images={images} unavailable={!!error} />
     </section>
   );
 }

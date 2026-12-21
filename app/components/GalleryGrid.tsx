@@ -1,79 +1,25 @@
-"use client";
-
-import { useLayoutEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
-
-const CLAY = "#B5652D";
-
+﻿"use client";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, ImageOff, X, ZoomIn } from "lucide-react";
+import styles from "./GalleryGrid.module.css";
 type GalleryImage = { name: string; url: string };
-
-export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
-  const gridRef = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const cards = gsap.utils.toArray<HTMLDivElement>(".gallery-card");
-
-      if (reduced) {
-        gsap.set(cards, { autoAlpha: 1, rotationY: 0 });
-        return;
-      }
-
-      gsap.set(cards, { autoAlpha: 0, rotationY: 90, transformPerspective: 800 });
-
-      gsap.to(cards, {
-        autoAlpha: 1,
-        rotationY: 0,
-        duration: 0.7,
-        stagger: 0.12,
-        ease: "power4.out",
-        scrollTrigger: { trigger: gridRef.current, start: "top 85%", toggleActions: "play none none reverse" },
-      });
-
-      // 3D tilt-on-hover per card
-      cards.forEach((card) => {
-        const rotateX = gsap.quickTo(card, "rotationX", { duration: 0.4, ease: "power3" });
-        const rotateY = gsap.quickTo(card, "rotationY", { duration: 0.4, ease: "power3" });
-
-        const onMove = (e: MouseEvent) => {
-          const rect = card.getBoundingClientRect();
-          const relX = (e.clientX - rect.left) / rect.width - 0.5;
-          const relY = (e.clientY - rect.top) / rect.height - 0.5;
-          rotateY(relX * 18);
-          rotateX(-relY * 18);
-        };
-        const onLeave = () => {
-          gsap.to(card, { rotationX: 0, rotationY: 0, duration: 0.6, ease: "power3.out" });
-        };
-
-        card.addEventListener("mousemove", onMove);
-        card.addEventListener("mouseleave", onLeave);
-      });
-    }, gridRef);
-
-    return () => ctx.revert();
-  }, [images.length]);
-
-  return (
-    <div
-      ref={gridRef}
-      className="mx-auto mt-14 grid max-w-7xl grid-cols-2 gap-4 px-5 sm:grid-cols-3 sm:px-8 lg:grid-cols-4 lg:px-16"
-      style={{ perspective: "1000px" }}
-    >
-      {images.map((image) => (
-        <div
-          key={image.name}
-          className="gallery-card relative aspect-square overflow-hidden rounded-sm"
-          style={{ transformStyle: "preserve-3d", boxShadow: `0 1px 0 ${CLAY}22` }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={image.url} alt="A cow at the Virundhavan shelter" className="h-full w-full object-cover" />
-        </div>
-      ))}
-    </div>
-  );
+export default function GalleryGrid({ images, unavailable = false }: { images: GalleryImage[]; unavailable?: boolean }) {
+  const track = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [failed, setFailed] = useState<string[]>([]);
+  useEffect(() => { const modal = dialog.current; if (selected !== null && modal && !modal.open) modal.showModal(); }, [selected]);
+  function scroll(direction: number) { const element = track.current; if (element) element.scrollBy({ left: direction * ((element.querySelector<HTMLElement>("[data-gallery-card]")?.offsetWidth ?? 320) + 16), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); }
+  function change(direction: number) { setSelected(current => current === null ? current : (current + direction + images.length) % images.length); }
+  function close() { dialog.current?.close(); setSelected(null); }
+  return <div className={styles.gallery}>{images.length ? <>
+    <div className={styles.toolbar}><p>Swipe to explore <span aria-hidden="true"> / </span> Select a photo to view</p><div><button type="button" aria-label="Scroll gallery left" onClick={() => scroll(-1)}><ChevronLeft size={19}/></button><button type="button" aria-label="Scroll gallery right" onClick={() => scroll(1)}><ChevronRight size={19}/></button></div></div>
+    <div className={styles.track} ref={track} tabIndex={0} aria-label="Photo gallery, scroll horizontally">{images.map((image, index) => <button data-gallery-card type="button" key={image.name} className={styles.card} onClick={() => setSelected(index)} aria-label={`View photo ${index + 1} of ${images.length}`}>
+      {failed.includes(image.name) ? <span className={styles.imageError}><ImageOff size={28}/>Photo unavailable</span> : /* eslint-disable-next-line @next/next/no-img-element */ <img src={image.url} alt={`A moment at the sanctuary, photo ${index + 1}`} onError={() => setFailed(previous => [...previous, image.name])}/>}<span className={styles.zoom}><ZoomIn size={18}/></span><span className={styles.counter}>{String(index + 1).padStart(2, "0")}</span>
+    </button>)}</div>
+    <dialog ref={dialog} className={styles.dialog} aria-label="Photo viewer" onClose={() => setSelected(null)} onKeyDown={event => { if (event.key === "ArrowLeft") change(-1); if (event.key === "ArrowRight") change(1); }} onClick={event => { if (event.target === dialog.current) close(); }}><button className={styles.close} type="button" onClick={close} aria-label="Close photo viewer"><X size={23}/></button>
+      {selected !== null && <div className={styles.viewer}>{images.length > 1 && <button type="button" onClick={() => change(-1)} aria-label="Previous photo"><ChevronLeft/></button>}{failed.includes(images[selected].name) ? <span className={styles.viewerError}>Photo unavailable</span> : /* eslint-disable-next-line @next/next/no-img-element */ <img src={images[selected].url} alt={`A moment at the sanctuary, photo ${selected + 1}`} onError={() => setFailed(previous => [...previous, images[selected].name])}/>}{images.length > 1 && <button type="button" onClick={() => change(1)} aria-label="Next photo"><ChevronRight/></button>}<span className={styles.viewerCount}>{selected + 1} / {images.length}</span></div>}
+    </dialog>
+  </> : <div className={styles.empty}><ImageOff size={32} strokeWidth={1.4}/><strong>{unavailable ? "Photos are temporarily unavailable" : "No photos uploaded yet"}</strong><span>{unavailable ? "Please try again later." : "New moments from the sanctuary will appear here."}</span></div>}</div>;
 }
+

@@ -1,169 +1,20 @@
-// components/Footer.tsx
-"use client";
+﻿import { fraunces, karla, spaceMono } from "@/lib/fonts";
 
-import { useLayoutEffect, useRef, useState } from "react";
-import { Send } from "lucide-react";
-import gsap from "gsap";
-import { fraunces, karla, spaceMono } from "@/lib/fonts";
-
-const CLAY = "#B5652D";
-const TURMERIC = "#E8A33D";
-const BRASS = "#C9A227";
-const MILK = "#FFFBF2";
-const HIDE = "#6B4A32";
-
-const QUICK_LINKS = [
+const links = [
   { label: "About", href: "#about" },
   { label: "Our Work", href: "#work" },
   { label: "Gallery", href: "#gallery" },
-  { label: "Donate", href: "#donate" },
+  { label: "Get Involved", href: "#donate" },
   { label: "Contact", href: "#contact" },
 ];
 
-const RIBBON_TEXT = "Every cow deserves care  ·  Every rupee counts  ·  ";
-
 export default function Footer() {
-  const ribbonRef = useRef<HTMLDivElement>(null);
-  const tweenRef = useRef<gsap.core.Tween | null>(null);
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced || !ribbonRef.current) return;
-
-      tweenRef.current = gsap.to(ribbonRef.current, {
-        xPercent: -50,
-        repeat: -1,
-        duration: 20,
-        ease: "none",
-      });
-    });
-
-    return () => ctx.revert();
-  }, []);
-
-  function handleSubscribe(e: React.FormEvent) {
-    e.preventDefault();
-    if (!email) return;
-    // TODO: wire to your newsletter provider / Web3Forms
-    setSubscribed(true);
-    setEmail("");
-  }
-
-  return (
-    <footer
-      className={`${fraunces.variable} ${karla.variable} ${spaceMono.variable}`}
-      style={{ backgroundColor: HIDE }}
-    >
-      <div className="mx-auto max-w-7xl px-5 pb-14 pt-20 sm:px-8 lg:px-16">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
-          {/* brand + newsletter */}
-          <div className="lg:col-span-5">
-            <p className="font-display text-2xl font-bold" style={{ color: TURMERIC }}>
-              Virundhavan
-            </p>
-            <p className="mt-3 max-w-sm font-body text-sm leading-relaxed" style={{ color: `${MILK}B3` }}>
-              A sanctuary dedicated to the protection and welfare of cows — food, medical
-              care, and shelter for every rescued life.
-            </p>
-
-            <form onSubmit={handleSubscribe} className="mt-6 flex max-w-sm gap-2">
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Your email"
-                className="min-w-0 flex-1 rounded-full border px-4 py-2.5 font-body text-sm outline-none"
-                style={{ borderColor: `${MILK}33`, backgroundColor: `${MILK}0D`, color: MILK }}
-              />
-              <button
-                type="submit"
-                aria-label="Subscribe"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
-                style={{ backgroundColor: TURMERIC }}
-              >
-                <Send size={16} style={{ color: HIDE }} strokeWidth={2.25} />
-              </button>
-            </form>
-            {subscribed && (
-              <p className="mt-2 font-body text-xs" style={{ color: TURMERIC }}>
-                Thanks — you&apos;re on the list.
-              </p>
-            )}
-          </div>
-
-          {/* quick links */}
-          <div className="lg:col-span-3">
-            <p className="font-mono text-xs uppercase tracking-[0.14em]" style={{ color: `${MILK}80` }}>
-              Quick Links
-            </p>
-            <ul className="mt-4 space-y-2.5">
-              {QUICK_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="font-body text-sm transition-colors"
-                    style={{ color: `${MILK}D9` }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = TURMERIC)}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = `${MILK}D9`)}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* contact */}
-          <div className="lg:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-[0.14em]" style={{ color: `${MILK}80` }}>
-              Get in Touch
-            </p>
-            <div className="mt-4 space-y-2 font-body text-sm" style={{ color: `${MILK}D9` }}>
-              <p>contact@virundhavan.org</p>
-              <p>+91 98765 43210</p>
-              <p>Tamil Nadu, India</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* marquee ribbon — signature footer element */}
-      <div
-        className="overflow-hidden border-y py-3"
-        style={{ borderColor: `${BRASS}40`, backgroundColor: `${CLAY}` }}
-        onMouseEnter={() => tweenRef.current?.timeScale(0)}
-        onMouseLeave={() => tweenRef.current?.timeScale(1)}
-      >
-        <div ref={ribbonRef} className="flex w-max whitespace-nowrap">
-          <span className="font-display text-sm font-medium tracking-wide" style={{ color: MILK }}>
-            {RIBBON_TEXT.repeat(6)}
-          </span>
-          <span className="font-display text-sm font-medium tracking-wide" style={{ color: MILK }} aria-hidden>
-            {RIBBON_TEXT.repeat(6)}
-          </span>
-        </div>
-      </div>
-
-      {/* bottom bar */}
-      <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8 lg:px-16">
-        <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
-          <p className="font-mono text-xs" style={{ color: `${MILK}66` }}>
-            © {new Date().getFullYear()} Virundhavan Trust. All rights reserved.
-          </p>
-          <div className="flex gap-5">
-            <a href="#" className="font-mono text-xs" style={{ color: `${MILK}66` }}>
-              Privacy
-            </a>
-            <a href="#" className="font-mono text-xs" style={{ color: `${MILK}66` }}>
-              Terms
-            </a>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
+  return <footer className={`${fraunces.variable} ${karla.variable} ${spaceMono.variable} bg-[#302c24] text-[#fffbf2]`}>
+    <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:px-16 lg:py-20">
+      <div className="lg:col-span-6"><a href="#" className="font-display text-3xl font-semibold">Virundhavan</a><p className="mt-4 max-w-sm font-body text-sm leading-7 text-[#e3daca]">A sanctuary for cows in need of food, shelter and care.</p></div>
+      <div className="lg:col-span-3"><p className="font-mono text-xs uppercase tracking-widest text-[#d0c3ad]">Explore</p><nav aria-label="Footer navigation" className="mt-5 grid gap-3">{links.map(link => <a key={link.href} href={link.href} className="font-body text-sm transition-colors hover:text-[#e8a33d]">{link.label}</a>)}</nav></div>
+      <div className="lg:col-span-3"><p className="font-mono text-xs uppercase tracking-widest text-[#d0c3ad]">Get in touch</p><div className="mt-5 grid gap-3 font-body text-sm"><a href="mailto:contact@virundhavan.org" className="transition-colors hover:text-[#e8a33d]">contact@virundhavan.org</a><a href="tel:+919876543210" className="transition-colors hover:text-[#e8a33d]">+91 98765 43210</a><p>Tamil Nadu, India</p></div></div>
+    </div>
+    <div className="mx-auto max-w-7xl border-t border-[#ffffff30] px-5 py-6 font-body text-xs text-[#d0c3ad] sm:px-8 lg:px-16">© {new Date().getFullYear()} Virundhavan Trust</div>
+  </footer>;
 }

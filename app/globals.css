@@ -1,1 +1,8 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
+@theme inline {
+  --font-display: var(--font-fraunces), serif;
+  --font-body: var(--font-karla), sans-serif;
+  --font-mono: var(--font-space-mono), monospace;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

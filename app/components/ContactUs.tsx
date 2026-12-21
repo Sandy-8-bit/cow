@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { Mail, Phone, MapPin, Send, Check } from "lucide-react";
@@ -100,6 +100,7 @@ export default function Contact() {
 
   return (
     <section
+      id="contact"
       ref={sectionRef}
       className={`${fraunces.variable} ${karla.variable} ${spaceMono.variable} py-24 sm:py-28`}
       style={{ backgroundColor: CREAM }}
@@ -109,7 +110,7 @@ export default function Contact() {
           className="contact-eyebrow inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-[0.2em]"
           style={{ borderColor: `${HIDE}33`, color: HIDE }}
         >
-          <span aria-hidden style={{ color: TURMERIC }}>●</span> Get in Touch
+          Get in Touch
         </div>
 
         <h2
@@ -226,7 +227,7 @@ export default function Contact() {
             </label>
           </div>
 
-          {/* honeypot — spam trap, keep hidden */}
+          {/* honeypot â€” spam trap, keep hidden */}
           <input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} />
 
           <button
@@ -243,14 +244,14 @@ export default function Contact() {
             ) : (
               <>
                 <Send size={16} strokeWidth={2} />
-                {status === "submitting" ? "Sending…" : "Send Message"}
+                {status === "submitting" ? "Sendingâ€¦" : "Send Message"}
               </>
             )}
           </button>
 
           {status === "error" && (
             <p className="form-field mt-3 font-body text-sm" style={{ color: "#B3261E" }}>
-              Something went wrong — please try again or email us directly.
+              Something went wrong â€” please try again or email us directly.
             </p>
           )}
         </form>

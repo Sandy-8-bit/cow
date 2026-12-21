@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
+import { PawPrint, Users, MapPin, Wheat, Stethoscope, Megaphone } from "lucide-react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { fraunces, karla, spaceMono } from "@/lib/fonts";
 
@@ -25,6 +26,8 @@ type Stat = {
 };
 
 // TODO: wire these to real numbers from your data source.
+const STAT_ICONS = [PawPrint, Users, MapPin];
+const CARE_ICONS = [Wheat, Stethoscope, Megaphone];
 const STATS: Stat[] = [
   {
     id: "rescued",
@@ -46,13 +49,6 @@ const STATS: Stat[] = [
     value: 3,
     format: (n) => String(n),
     path: "M16,3 C10.5,3 6.5,7.2 6.5,12.3 C6.5,19 16,29 16,29 C16,29 25.5,19 25.5,12.3 C25.5,7.2 21.5,3 16,3 Z M16,16.2 a3.9,3.9 0 1,0 0.001,0 Z",
-  },
-  {
-    id: "funds",
-    label: "Funds Raised",
-    value: 120,
-    format: (n) => `$${n.toLocaleString("en-US")}`,
-    path: "M16,4 a12,12 0 1,0 0.001,0 Z M16,9.5 L16,22.5 M12,13 C12,11.3 13.8,10 16,10 C18.4,10 20,11.2 20,13 C20,15 18,15.5 16,16 C14,16.5 12,17 12,19 C12,20.8 13.6,22 16,22 C18.2,22 20,20.7 20,19",
   },
 ];
 
@@ -201,6 +197,7 @@ export default function Impact() {
 
   return (
     <section
+      id="work"
       ref={sectionRef}
       className={`${fraunces.variable} ${karla.variable} ${spaceMono.variable} relative`}
     >
@@ -211,7 +208,7 @@ export default function Impact() {
             className="impact-eyebrow inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-[0.2em]"
             style={{ borderColor: `${MILK}33`, color: `${MILK}CC` }}
           >
-            <span aria-hidden style={{ color: TURMERIC }}>●</span> Our Impact
+            Our Impact
           </div>
 
           <h2
@@ -229,20 +226,10 @@ export default function Impact() {
             lives and provide a safe haven for cows in need.
           </p>
 
-          <div className="stats-row mt-16 grid grid-cols-2 gap-y-12 sm:grid-cols-4 sm:gap-y-0">
-            {STATS.map((stat) => (
+          <div className="stats-row mt-16 grid grid-cols-1 gap-y-12 sm:grid-cols-3 sm:gap-y-0">
+            {STATS.map((stat, index) => (
               <div key={stat.id} className="stat-block flex flex-col items-center" data-stat={stat.id}>
-                <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden style={{ color: TURMERIC }}>
-                  <path
-                    className="stat-icon-path"
-                    d={stat.path}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <span style={{ color: TURMERIC }}>{(() => { const Icon = STAT_ICONS[index]; return <Icon size={28} strokeWidth={1.75} aria-hidden />; })()}</span>
                 <div
                   className="mt-3 text-[clamp(1.75rem,3vw+1rem,2.75rem)] font-semibold"
                   style={{ color: MILK }}
@@ -264,7 +251,7 @@ export default function Impact() {
       {/* care cards — light band */}
       <div className="py-20 sm:py-24" style={{ backgroundColor: CREAM }}>
         <div className="care-row mx-auto grid max-w-6xl grid-cols-1 gap-6 px-5 sm:grid-cols-3 sm:px-8 lg:px-16">
-          {CARE_ITEMS.map((item) => (
+          {CARE_ITEMS.map((item, index) => (
             <div
               key={item.title}
               className="care-card relative overflow-hidden rounded-sm py-8 pl-7 pr-6"
@@ -275,16 +262,7 @@ export default function Impact() {
                 className="care-icon-wrap flex h-12 w-12 items-center justify-center rounded-full"
                 style={{ backgroundColor: `${BANYAN}1A` }}
               >
-                <svg viewBox="0 0 32 32" className="h-6 w-6" aria-hidden style={{ color: BANYAN }}>
-                  <path
-                    d={item.path}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <span style={{ color: BANYAN }}>{(() => { const Icon = CARE_ICONS[index]; return <Icon size={24} strokeWidth={1.75} aria-hidden />; })()}</span>
               </div>
               <h3 className="mt-4 font-display text-lg font-semibold" style={{ color: HIDE }}>
                 {item.title}

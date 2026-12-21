@@ -6,7 +6,6 @@ import { createClient } from "@/lib/supabase/client";
 import { fraunces, karla } from "@/lib/fonts";
 
 const HIDE = "#6B4A32";
-const CLAY = "#B5652D";
 const TURMERIC = "#E8A33D";
 const INK = "#2E241C";
 const CREAM = "#F7EFDD";
@@ -95,7 +94,7 @@ export default function LoginPage() {
         </button>
 
         <p className="mt-4 text-center font-mono text-xs" style={{ color: `${HIDE}99` }}>
-          <span style={{ color: CLAY }}>●</span> Gau Seva Trust — staff only
+          Gau Seva Trust — staff only
         </p>
       </form>
     </div>

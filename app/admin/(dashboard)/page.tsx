@@ -7,7 +7,8 @@ const FOLDER = "public";
 export default async function AdminPage() {
   const supabase = await createClient();
 
-  const { data: files } = await supabase.storage.from(BUCKET).list(FOLDER, {
+  const { data: files, error } = await supabase.storage.from(BUCKET).list(FOLDER, {
+    limit: 1000,
     sortBy: { column: "created_at", order: "desc" },
   });
 
@@ -20,5 +21,5 @@ export default async function AdminPage() {
         url: supabase.storage.from(BUCKET).getPublicUrl(`${FOLDER}/${f.name}`).data.publicUrl,
       })) ?? [];
 
-  return <AdminGalleryManager initialImages={images} />;
+  return <AdminGalleryManager initialImages={images} loadError={!!error} />;
 }
