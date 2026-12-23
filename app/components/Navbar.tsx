@@ -2,6 +2,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -96,13 +97,20 @@ export default function Navbar() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div
           ref={pillRef}
-          className="flex items-center justify-between rounded-full px-5 py-3 backdrop-blur-md sm:px-7 sm:py-3.5"
+          className="flex items-center justify-between gap-4 rounded-[2rem] px-3 py-2 backdrop-blur-md sm:px-4 md:rounded-full md:pr-7"
         >
-          <a href="#" className="font-display text-xl font-bold" style={{ color: MILK }}>
-            Virundhavan
+          <a href="#" aria-label="Vrindaavan Goshala home" className="shrink-0 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            <Image
+              src="/logo-en-transparent.png"
+              alt="Vrindaavan Goshala"
+              width={1518}
+              height={1036}
+              priority
+              className="h-14 w-auto sm:h-16"
+            />
           </a>
 
-          <nav className="hidden items-center gap-8 sm:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-6 md:flex lg:gap-8">
             {LINKS.map((link) => (
               <a
                 key={link.href}
@@ -121,7 +129,8 @@ export default function Navbar() {
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="flex h-9 w-9 items-center justify-center rounded-full sm:hidden"
+            aria-expanded={open}
+            className="flex h-11 w-11 items-center justify-center rounded-full md:hidden"
             style={{ color: MILK }}
           >
             {open ? <X size={22} /> : <Menu size={22} />}
@@ -130,7 +139,7 @@ export default function Navbar() {
 
         {/* mobile drawer */}
         {open && (
-          <div ref={drawerRef} className="mt-3 sm:hidden">
+          <div ref={drawerRef} className="mt-3 md:hidden">
             <div
               ref={drawerPanelRef}
               className="cursor-grab rounded-3xl px-6 py-6 active:cursor-grabbing"
