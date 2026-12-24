@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { Mail, Phone, MapPin, Send, Check } from "lucide-react";
@@ -18,8 +18,9 @@ const CREAM = "#F7EFDD";
 const MILK = "#FFFBF2";
 
 const CONTACT_DETAILS = [
-  { id: "email", label: "Email", value: "contact@virundhavan.org", href: "mailto:contact@virundhavan.org", icon: Mail },
-  { id: "phone", label: "Phone", value: "+91 98765 43210", href: "tel:+919876543210", icon: Phone },
+  { id: "email", label: "Email", value: "vrindaavangoshala@gmail.com", href: "mailto:vrindaavangoshala@gmail.com", icon: Mail },
+  { id: "phone-1", label: "Phone", value: "+91 98863 10118", href: "tel:+919886310118", icon: Phone },
+  { id: "phone-2", label: "Phone", value: "+91 90256 13523", href: "tel:+919025613523", icon: Phone },
   { id: "location", label: "Location", value: "Tamil Nadu, India", href: null, icon: MapPin },
 ];
 
